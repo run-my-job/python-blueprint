@@ -3,16 +3,14 @@
 # configured to be served automatically using GitHub Pages.
 name: pages
 
-on:
-  push:
-    branches: [main]
+on: push
 
 env:
   UV_VERSION: "0.7.15"
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

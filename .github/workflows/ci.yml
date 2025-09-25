@@ -7,10 +7,10 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     strategy:
       matrix:
-        python-version: [ "3.9", "3.10", "3.11", "3.12", "3.13" ]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -34,7 +34,7 @@ jobs:
         run: uv run nox -s test-${{ matrix.python-version }}
 
   quality:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     strategy:
       matrix:
         nox-session: ["lint", "type_check", "docs"]
@@ -59,7 +59,7 @@ jobs:
         run: uv run nox -s ${{ matrix.nox-session }}
 
   container:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
       - name: Validate build configuration
         uses: docker/build-push-action@v6
